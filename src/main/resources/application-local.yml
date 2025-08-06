@@ -1,0 +1,15 @@
+spring:
+  profiles:
+    active: local
+
+jwt:
+  secret: dummysecret
+  expiration: 86400000
+
+aws:
+  s3:
+    access-key: dummyaccess
+    secret-key: dummysecret
+    region: eu-west-1
+    bucket-name: my-bucket
+    endpoint: http://localhost:9000

@@ -1,0 +1,60 @@
+spring:
+  main:
+    web-application-type: reactive
+  application:
+    name: geo-service-test
+
+  r2dbc:
+    url: r2dbc:h2:mem:///testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    name: testdb
+
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  redis:
+    host: disabled
+    port: 0
+
+  kafka:
+    bootstrap-servers: dummy:9092
+    consumer:
+      enabled: false
+    producer:
+      enabled: false
+
+  liquibase:
+    enabled: false
+
+  cloud:
+    discovery:
+      client:
+        simple:
+          instance:
+            hostname: localhost
+            port: 0
+
+aws:
+  s3:
+    access-key: none
+    secret-key: none
+    region: us-east-1
+    bucket-name: test-bucket
+    endpoint: http://localhost:9000
+
+jwt:
+  secret: test-secret-key
+  expiration: 600000
+
+server:
+  port: 0
+
+logging:
+  level:
+    root: WARN
+    org.springframework: ERROR
+    com.social.network.geo_service: DEBUG

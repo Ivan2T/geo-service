@@ -1,0 +1,96 @@
+server:
+  port: ${SERVER_PORT:8087}
+
+spring:
+  main:
+    web-application-type: reactive
+
+  application:
+    name: mc_geo
+
+  redis:
+    host: localhost
+    port: 6379
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: geo-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.type.mapping: notificationDto:com.social.network.geo_service.dto.NotificationDto
+        spring.json.add.type.headers: false
+
+  liquibase:
+    enabled: false
+
+  r2dbc:
+    url: ${SPRING_R2DBC_URL:r2dbc:postgresql://localhost:5432/geo_db}
+    username: ${SPRING_R2DBC_USERNAME:postgres}
+    password: ${SPRING_R2DBC_PASSWORD:postgres}
+
+  cloud:
+    discovery:
+      enabled: true
+
+  security:
+    user:
+      name: none
+      password: none
+    basic:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.social.network.geo_service: DEBUG
+    org.springframework: WARN
+
+aws:
+  s3:
+    access-key: ${AWS_S3_ACCESS_KEY:fake-access}
+    secret-key: ${AWS_S3_SECRET_KEY:fake-secret}
+    region: ${AWS_S3_REGION:us-east-1}
+    endpoint: ${AWS_S3_ENDPOINT:http://localhost:9000}
+
+jwt:
+  secret: ${JWT_SECRET:default-secret-key}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    use-root-path: true
+    operations-sorter: method
+    disable-swagger-default-url: true
+    doc-expansion: none
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://host.docker.internal:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    prometheus:
+      enabled: true

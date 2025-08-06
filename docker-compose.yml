@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: geo_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  geo-service:
+    build: .
+    depends_on:
+      - postgres
+    ports:
+      - "8087:8087"
+    environment:
+      - SPRING_R2DBC_URL=r2dbc:postgresql://postgres:5432/geo_db
+      - SPRING_R2DBC_USERNAME=postgres
+      - SPRING_R2DBC_PASSWORD=postgres
+      - SERVER_PORT=8087
+      - SPRING_PROFILES_ACTIVE=docker
+      - JWT_SECRET=your_super_secret_key_here
+      - JWT_EXPIRATION=86400000
+      - AWS_S3_ACCESS_KEY=YCAJEHlso69rrsbjHmEHPTdAj
+      - AWS_S3_SECRET_KEY=${AWS_S3_SECRET_KEY_ENV_VAR}
+      - AWS_S3_REGION=ru-central1
+      - AWS_S3_BUCKET_NAME=geo-service-bucket
+      - AWS_S3_ENDPOINT=https://storage.yandexcloud.net
+    networks:
+      - backend
+
+volumes:
+  pgdata:
+
+networks:
+  backend:
